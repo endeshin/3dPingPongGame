@@ -1,0 +1,118 @@
+[gd_scene load_steps=13 format=3 uid="uid://cqow47bch5ocs"]
+
+[ext_resource type="ArrayMesh" uid="uid://d377d7cfcit0m" path="res://models/pingpong_table.obj" id="1_0xm2m"]
+[ext_resource type="ArrayMesh" uid="uid://dcoovcdac7a46" path="res://models/pingpong_ball.obj" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://bjsovg414xp1c" path="res://player_rocket.gd" id="3_1bvp3"]
+[ext_resource type="ArrayMesh" uid="uid://bmepumrcwjsox" path="res://models/uploads_files_2062548_pingpong_model.obj" id="4_1bvp3"]
+
+[sub_resource type="Environment" id="Environment_7dm0k"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0xm2m"]
+bounce = 0.75
+
+[sub_resource type="GDScript" id="GDScript_lquwl"]
+script/source = "extends RigidBody3D
+"
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_0xm2m"]
+radius = 0.52211595
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h2yge"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h2yge"]
+size = Vector3(5.409668, 0.10949707, 9.314514)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0xm2m"]
+size = Vector3(0.2955873, 1.5490971, 0.25880077)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1bvp3"]
+radius = 1.0960239
+
+[node name="Node3D" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_7dm0k")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.98189926, 0.18940392, 0, -0.18940392, 0.98189926, 12.772154, 24.224915, 64.19265)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.861514, 0.5077338, 0, -0.5077338, 0.861514, 13.001764, 48.56939, 86.08987)
+
+[node name="RigidBody3D" type="RigidBody3D" parent="."]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 21.340494, 37.11346)
+physics_material_override = SubResource("PhysicsMaterial_0xm2m")
+angular_damp = 1.0
+script = SubResource("GDScript_lquwl")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
+transform = Transform3D(2.1255612, 0, 0, 0, 1.9912362, 0, 0, 0, 1.8619565, 0.013064444, -0.45113182, 0.91633606)
+shape = SubResource("SphereShape3D_0xm2m")
+
+[node name="ball" type="MeshInstance3D" parent="RigidBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3402586, -1.0266647, 0.9518547)
+mesh = ExtResource("2_h2yge")
+skeleton = NodePath("../CollisionShape3D")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_h2yge")
+metadata/_edit_group_ = true
+
+[node name="table" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(4.1736712, 0, 0, 0, 4.034584, 0, 0, 0, 4.44663, -9.536743e-07, -4.7683716e-07, -1.9073486e-06)
+mesh = ExtResource("1_0xm2m")
+skeleton = NodePath("../tablespace")
+
+[node name="tablespace" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(7, 0, 0, 0, 12.344952, 0, 0, 0, 7, 12.986514, 6.9447594, 8.811432)
+shape = SubResource("BoxShape3D_h2yge")
+
+[node name="pole1" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(3.9689791, 0, 0, 0, 2.9748967, 0, 0, 0, 1, -4.8899345, 10.02438, 9.890651)
+shape = SubResource("BoxShape3D_0xm2m")
+
+[node name="pole2" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(3.9689791, 0, 0, 0, 2.9748967, 0, 0, 0, 1, 31.286095, 10.361016, 9.944209)
+shape = SubResource("BoxShape3D_0xm2m")
+
+[node name="net" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(117.211716, 0, 0, 0, 2.9748967, 0, 0, 0, 1, 13.160424, 10.27397, 9.982802)
+shape = SubResource("BoxShape3D_0xm2m")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="."]
+transform = Transform3D(1.3402607, 0, 0, 0, 1.4789717, 0, 0, 0, 0.68745744, -2.2727337, 16.423897, 41.642975)
+disable_mode = 1
+script = ExtResource("3_1bvp3")
+metadata/_edit_group_ = true
+
+[node name="racket_player" type="MeshInstance3D" parent="CharacterBody3D"]
+transform = Transform3D(40.302597, 0, 0, 0, -1.2694597e-06, -34.30416, 0, 29.041853, -1.4994826e-06, -0.1261177, -0.51524544, 0.13362885)
+mesh = ExtResource("4_1bvp3")
+skeleton = NodePath("../..")
+
+[node name="racketpark" type="CollisionShape3D" parent="CharacterBody3D"]
+transform = Transform3D(2.860827, -0.027433636, -0.0011719867, 0.012944022, 2.7296033, -0.017358782, -0.12417585, -0.0334038, -0.015391993, -0.13457143, 0.4940586, -0.15153122)
+shape = SubResource("SphereShape3D_1bvp3")
+
+[node name="handle" type="CollisionShape3D" parent="CharacterBody3D"]
+transform = Transform3D(3.9684193, 0.0433937, -0.008310953, -0.058863077, 2.9732199, -0.030115275, 0.03122433, 0.089944564, 0.9995225, -0.09962797, -2.9843273, 0.10009003)
+shape = SubResource("BoxShape3D_0xm2m")
+
+[node name="oponent" type="CharacterBody3D" parent="."]
+transform = Transform3D(1.3402607, 0, 0, 0, 1.4789717, 0, 0, 0, 0.68745744, 15.062166, 18.792599, -24.964462)
+disable_mode = 1
+metadata/_edit_group_ = true
+
+[node name="racket_player" type="MeshInstance3D" parent="oponent"]
+transform = Transform3D(40.302597, 0, 0, 0, -1.2694597e-06, -34.30416, 0, 29.041853, -1.4994826e-06, -0.1261177, -0.51524544, 0.13362885)
+mesh = ExtResource("4_1bvp3")
+skeleton = NodePath("../..")
+
+[node name="racketpark" type="CollisionShape3D" parent="oponent"]
+transform = Transform3D(2.860827, -0.027433636, -0.0011719867, 0.012944022, 2.7296033, -0.017358782, -0.12417585, -0.0334038, -0.015391993, -0.13457143, 0.4940586, -0.15153122)
+shape = SubResource("SphereShape3D_1bvp3")
+
+[node name="handle" type="CollisionShape3D" parent="oponent"]
+transform = Transform3D(3.9684193, 0.0433937, -0.008310953, -0.058863077, 2.9732199, -0.030115275, 0.03122433, 0.089944564, 0.9995225, -0.09962797, -2.9843273, 0.10009003)
+shape = SubResource("BoxShape3D_0xm2m")
